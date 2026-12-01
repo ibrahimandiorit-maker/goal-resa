@@ -467,6 +467,23 @@ footer{background:#0d0d0d;color:#eeede8;padding:clamp(30px,5vw,70px) max(4vw,16p
 .look .cap h3{font-size:clamp(28px,3vw,40px)}
 @media(max-width:760px){.looks{grid-template-columns:1fr;gap:12px}.look .cap{padding:12px 14px 14px}}
 @media(prefers-reduced-motion:reduce){.pl:not(:disabled) svg,.hand,.pl[data-hint]::before{animation:none}}
+
+/* filtres + compteur + légende sur une seule ligne */
+.filters,.filters:not(#x){flex-wrap:nowrap;margin-bottom:16px}
+.filters .fsel{flex:0 1 auto;min-width:0}
+.filters .fsel select{min-width:0;text-overflow:ellipsis}
+.filters .fsum{margin-left:auto;flex:none}
+.flg{display:flex;align-items:center;gap:4px;color:var(--mute);font-weight:600;font-size:14px;white-space:nowrap;flex:none}
+@media(max-width:1100px){.filters .fsel{flex:1 1 auto}.flg .lg{margin-left:6px}.fsum .fl{display:none}}
+@media(min-width:761px) and (max-width:1100px){.pitch{height:auto;aspect-ratio:105/60;min-height:0}}
+@media(max-width:760px){
+ .filters,.filters:not(#x){flex-wrap:wrap;gap:8px}
+ .filters .fsel,.filters .fsel:first-of-type{flex:1 1 0;flex-basis:0;padding-left:12px}
+ .filters .fsel select{font-size:13.5px;padding-right:22px}.filters .fsel::after{right:10px}
+ .filters .fsel:last-of-type{flex:0 0 76px}.filters .fsel:first-of-type{flex:1.15 1 0}
+ .filters .fsum{display:none}
+ .flg{flex-basis:100%;font-size:13px}.flg .lg:first-child{margin-left:2px}}
+@media(max-width:360px){.flg{display:none}}
 </style>
 </head>
 <body>
@@ -527,9 +544,9 @@ footer{background:#0d0d0d;color:#eeede8;padding:clamp(30px,5vw,70px) max(4vw,16p
     <label class="fsel"><span>Jour</span><select id="fDay" aria-label="Jour"></select></label>
     <label class="fsel"><span>Durée</span><select id="fDur" aria-label="Durée"></select></label>
     <span class="fsum" id="fsum"></span>
+    <span class="flg" aria-label="Légende"><i class="lg fr"></i>Libre <i class="lg ko"></i>Pris <i class="lg ch"></i>Choisi</span>
   </div>
-  <div class="slhead rv"><b>Ta compo du jour <small>chaque joueur est une heure : touche un maillot libre pour la réserver</small></b><span><i class="lg fr"></i>Libre <i class="lg ko"></i>Pris <i class="lg ch"></i>Choisi</span></div>
-  <div class="compo rv" id="slots" role="group" aria-label="Heures disponibles, présentées comme une équipe en 4-3-2-1"></div>
+    <div class="compo rv" id="slots" role="group" aria-label="Heures disponibles, présentées comme une équipe en 4-3-2-1"></div>
 </div></section>
 
 <section class="band sheet" id="sheet" hidden><div class="wrap" id="sheetIn"></div></section>
@@ -743,7 +760,7 @@ const busyAt=(i,h)=>booked.has(st.day+'-'+h+'-'+i)||(Math.abs(Math.sin(st.day*91
 const busy=i=>{for(let h=st.hour;h<st.hour+st.dur;h++)if(busyAt(i,h))return true;return false};
 
 /* ---------- choix jour / heure ---------- */
-$('#fTer').innerHTML=T.map((t,i)=>`<option value="${i}">${t.n} · ${t.f}</option>`).join('');
+$('#fTer').innerHTML=T.map((t,i)=>`<option value="${i}">${t.n}</option>`).join('');
 $('#fDay').innerHTML=DAYS.map((d,i)=>`<option value="${i}">${dayName(d,i)}</option>`).join('');
 $('#fDur').innerHTML=DURS.map(d=>`<option value="${d}">${durTxt(d)}</option>`).join('');
 st.sel=0;$('#fTer').value=0;$('#fDay').value=st.day;$('#fDur').value=st.dur;
@@ -752,7 +769,7 @@ $('#fTer').addEventListener('change',e=>{st.sel=+e.target.value;refresh()});
 $('#fDur').addEventListener('change',e=>{st.dur=+e.target.value;refresh()});
 const slotBusy=(i,h)=>{for(let x=h;x<h+st.dur;x++)if(busyAt(i,x))return true;return false};
 const slotLate=h=>h+st.dur>24;
-function chips(){const n=HOURS.filter(h=>!slotBusy(st.sel,h)&&!slotLate(h)).length;$('#fsum').innerHTML=`<i></i>${n} heure${n>1?'s':''} libre${n>1?'s':''}`}
+function chips(){const n=HOURS.filter(h=>!slotBusy(st.sel,h)&&!slotLate(h)).length;$('#fsum').innerHTML=`<i></i>${n} <span class="fl">heure${n>1?'s':''} </span>libre${n>1?'s':''}`}
 function slotTxt(){return dayName(DAYS[st.day],st.day)+', '+hh(st.hour)+' – '+hh(st.hour+st.dur)}
 // 4-3-2-1 : x = profondeur (gardien 7 → avant-centre 90), y = largeur
 const LINEUP=[[12,7,50,'Gardien'],[13,27,14],[14,27,38],[15,27,62],[16,27,86],[17,50,22],[18,50,50],[19,50,78],[20,71,33],[21,71,67],[22,90,50]];
