@@ -1124,7 +1124,8 @@ document.getElementById('looks').addEventListener('click',e=>{const b=e.target.c
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
  // nouvelle version installée : on recharge une fois pour l'afficher
- let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&navigator.serviceWorker.controller){reloaded=true;location.reload()}});
+ const hadCtrl=!!navigator.serviceWorker.controller;let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtrl&&!reloaded){reloaded=true;location.reload()}}); // pas de rechargement à la toute première visite
 }
 {
  const box=document.getElementById('inst'),go=document.getElementById('instGo'),txt=document.getElementById('instTxt');let ev=null;
