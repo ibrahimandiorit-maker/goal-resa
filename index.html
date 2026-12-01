@@ -165,6 +165,42 @@ background:linear-gradient(#141428 0%,#4a2d5c 38%,#f07a45 62%,#ffc27a 72%,#1f7a4
 .list button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:12px 14px}
 .list button:disabled{opacity:.45;cursor:not-allowed}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
+/* compo 4-3-2-1 : chaque joueur = une heure */
+.slhead small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.lg.fr{background:#fff;border:1px solid var(--mute)}.lg.ch{background:var(--acc)}
+.compo{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;align-items:stretch}
+.pitch{position:relative;aspect-ratio:105/60;border-radius:18px;overflow:hidden;
+ background:repeating-linear-gradient(90deg,#1f8a4f 0 9.09%,#1b7b46 9.09% 18.18%);box-shadow:inset 0 0 0 3px #ffffff1f,0 30px 60px -36px #000c}
+.pitch::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#ffffff26,transparent 60%);pointer-events:none}
+.pitch .ln{position:absolute;inset:0;width:100%;height:100%}.pitch .ln.v{display:none}
+.pitch .ln *{fill:none;stroke:#fff;stroke-opacity:.75;stroke-width:2;vector-effect:non-scaling-stroke}
+.pl{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);transform:translate(-50%,-50%);z-index:1;
+ background:none;border:0;padding:0;display:grid;justify-items:center;gap:3px;color:#fff;cursor:pointer;font:inherit}
+.pl svg{width:clamp(42px,4.6vw,60px);height:auto;filter:drop-shadow(0 6px 5px #0007);transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.pl .sh{fill:#fff;stroke:#0d0d0d;stroke-width:1.5}.pl .co{fill:var(--ok)}.pl text{font:900 17px Archivo,sans-serif;font-stretch:62%;fill:#0d0d0d;text-anchor:middle}
+.pl .tag{font-size:12px;font-weight:700;line-height:1.2;background:#000a;backdrop-filter:blur(4px);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pl:not(:disabled):hover svg,.pl:focus-visible svg{transform:translateY(-5px) scale(1.08)}
+.pl:disabled{cursor:not-allowed}.pl:disabled .sh{fill:#8d8d88}.pl:disabled .co{fill:#6d6d68}.pl:disabled text{fill:#3d3d3a;text-decoration:line-through}
+.pl:disabled .tag{color:#ff8a95}
+.pl[aria-pressed=true] .sh{fill:var(--acc)}.pl[aria-pressed=true] .co{fill:#fff}.pl[aria-pressed=true] text{fill:#fff}
+.pl[aria-pressed=true] svg{animation:pick 1.1s ease-in-out infinite}
+.pl[aria-pressed=true] .tag{background:var(--acc)}
+@keyframes pick{50%{transform:translateY(-6px) scale(1.1)}}
+.compo.in .pl{animation:enter .6s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i) * 45ms)}
+@keyframes enter{from{opacity:0;transform:translate(-50%,10%) scale(.5)}}
+.bench{background:var(--card);border-radius:18px;padding:16px;display:grid;align-content:start;gap:12px;border:2px solid var(--line)}
+.bench h4{margin:0;font-size:15px}.bench h4 small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.bench .row{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px;padding:14px 6px;border-radius:12px;background:repeating-linear-gradient(90deg,#3a2a1e 0 8px,#33251a 8px 16px)}
+.bench .pl{position:static;transform:none;animation:none!important}
+.compo .pitch .pos{position:absolute;right:10px;top:10px;z-index:2;font-weight:800;font-size:12px;color:#fff;letter-spacing:.04em;background:#0007;backdrop-filter:blur(4px);border-radius:999px;padding:4px 10px}
+@media(max-width:760px){
+ .compo{grid-template-columns:1fr}
+ .pitch{aspect-ratio:60/100;max-height:78svh;margin:0 auto;width:100%}
+ .pitch .ln.h{display:none}.pitch .ln.v{display:block}
+ .pitch{background:repeating-linear-gradient(0deg,#1f8a4f 0 9.09%,#1b7b46 9.09% 18.18%)}
+ .pitch .pl{left:calc(var(--y) * 1%);top:calc((100 - var(--x)) * 1%)}
+ .bench .row{grid-template-columns:repeat(4,1fr)}
+ .pl svg{width:clamp(38px,11vw,50px)}.pl .tag{font-size:11px;padding:2px 7px}}
 /* heures disponibles */
 .slhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
 .slhead b{font-size:18px}.slhead span{color:var(--mute);font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
@@ -421,8 +457,8 @@ footer{background:#0d0d0d;color:#eeede8;padding:clamp(30px,5vw,70px) max(4vw,16p
     <label class="fsel"><span>Durée</span><select id="fDur" aria-label="Durée"></select></label>
     <span class="fsum" id="fsum"></span>
   </div>
-  <div class="slhead rv"><b>Heures disponibles</b><span><i class="lg ok"></i>Libre <i class="lg ko"></i>Déjà pris</span></div>
-  <div class="slots rv" id="slots" role="group" aria-label="Heures disponibles"></div>
+  <div class="slhead rv"><b>Ta compo du jour <small>chaque joueur est une heure de début</small></b><span><i class="lg fr"></i>Libre <i class="lg ko"></i>Pris <i class="lg ch"></i>Choisi</span></div>
+  <div class="compo rv" id="slots" role="group" aria-label="Heures disponibles, présentées comme une équipe en 4-3-2-1"></div>
 </div></section>
 
 <section class="band sheet" id="sheet" hidden><div class="wrap" id="sheetIn"></div></section>
@@ -651,11 +687,24 @@ const slotBusy=(i,h)=>{for(let x=h;x<h+st.dur;x++)if(busyAt(i,x))return true;ret
 const slotLate=h=>h+st.dur>24;
 function chips(){const n=HOURS.filter(h=>!slotBusy(st.sel,h)&&!slotLate(h)).length;$('#fsum').innerHTML=`<i></i>${n} heure${n>1?'s':''} libre${n>1?'s':''}`}
 function slotTxt(){return dayName(DAYS[st.day],st.day)+', '+hh(st.hour)+' – '+hh(st.hour+st.dur)}
+// 4-3-2-1 : x = profondeur (gardien 7 → avant-centre 90), y = largeur
+const LINEUP=[[12,7,50,'Gardien'],[13,27,14],[14,27,38],[15,27,62],[16,27,86],[17,50,22],[18,50,50],[19,50,78],[20,71,33],[21,71,67],[22,90,50]];
+const BENCH=[8,9,10,11];
+const shirt=h=>`<svg viewBox="0 0 60 56" aria-hidden="true"><path class="sh" d="M19 3 9 7 1 19l9 7 3-4v31h34V22l3 4 9-7-8-12-10-4c-2 5-6 8-11 8s-9-3-11-8z"/><path class="co" d="M23 3.5c2 3.5 4.3 5 7 5s5-1.5 7-5l-3-.9c-1 2-2.4 3-4 3s-3-1-4-3z"/><text x="30" y="40">${h}h</text></svg>`;
+const pitchLines=v=>{const W=v?60:105,H=v?105:60,r=(x,y,w,h)=>v?`<rect x="${y}" y="${105-x-w}" width="${h}" height="${w}"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+ return `<svg class="ln ${v?'v':'h'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${r(2,2,101,56)}
+ ${v?'<line x1="2" y1="52.5" x2="58" y2="52.5"/>':'<line x1="52.5" y1="2" x2="52.5" y2="58"/>'}<ellipse cx="${v?30:52.5}" cy="${v?52.5:30}" rx="9" ry="9"/>
+ ${r(2,13,16.5,34)}${r(2,22,5.5,16)}${r(86.5,13,16.5,34)}${r(97.5,22,5.5,16)}</svg>`};
+function player(h,x,y,i,sel){const late=slotLate(h),b=slotBusy(st.sel,h),dis=b||late,on=sel&&h===st.hour;
+ return `<button type="button" class="pl" data-h="${h}" style="--x:${x};--y:${y};--i:${i}" ${dis?'disabled':''} aria-pressed="${on}"
+  aria-label="${hh(h)}${dis?(b?', déjà pris':', trop tard'):', libre jusqu\'à '+hh(h+st.dur)}">${shirt(h)}<span class="tag">${b?'Pris':late?'Fermé':'→ '+hh(h+st.dur)}</span></button>`}
 function slots(sel){
- $('#slots').innerHTML=HOURS.map(h=>{const late=slotLate(h),b=slotBusy(st.sel,h),dis=b||late,on=sel&&h===st.hour;
-  return `<button type="button" class="slot" data-h="${h}" ${dis?'disabled':''} aria-pressed="${on}"><b>${hh(h)}</b><span>${b?'Déjà pris':late?'Ferme à 00h':'jusqu\'à '+hh(h+st.dur)}</span></button>`}).join('');
+ $('#slots').innerHTML=`<div class="pitch">${pitchLines(false)}${pitchLines(true)}<span class="pos">4-3-2-1 · après-midi et soir</span>
+  ${LINEUP.map(([h,x,y],i)=>player(h,x,y,i,sel)).join('')}</div>
+  <div class="bench"><h4>Remplaçants<small>Le matin, de 8h à 12h</small></h4><div class="row">${BENCH.map((h,i)=>player(h,0,0,i,sel)).join('')}</div></div>`;
 }
-$('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b||b.disabled)return;st.hour=+b.dataset.h;slots(true);select(st.sel)});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b||b.disabled)return;st.hour=+b.dataset.h;
+ $('#slots').querySelectorAll('.pl').forEach(p=>p.setAttribute('aria-pressed',+p.dataset.h===st.hour));select(st.sel)});
 
 /* ---------- scène three.js ---------- */
 const stage=$('#stage'),cv=$('#c');
