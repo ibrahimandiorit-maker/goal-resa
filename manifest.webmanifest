@@ -16,7 +16,7 @@
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Réserver un terrain", "short_name": "Réserver", "url": "./#jeu", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Nous contacter", "short_name": "Contact", "url": "./#contact", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Réserver un terrain", "short_name": "Réserver", "url": "./#/reservation", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Nous contacter", "short_name": "Contact", "url": "./#/contact", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
