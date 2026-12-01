@@ -1,7 +1,7 @@
 // Service worker Diam City Foot
 // - pages et fichiers du site : réseau d'abord (les modifications s'affichent tout de suite), cache si hors ligne
 // - three.js et Google Fonts : cache d'abord, mis à jour en arrière-plan
-const VERSION = 'dcf-v3';
+const VERSION = 'dcf-v4';
 const SHELL = [
   './',
   'index.html',

@@ -394,7 +394,7 @@ footer{background:#0d0d0d;color:#eeede8;padding:clamp(30px,5vw,70px) max(4vw,16p
 @media(display-mode:standalone){.inst{display:none!important}}
 /* mobile et application installée : tout plus compact */
 @media(max-width:860px){
- .tabs a[data-tab=reservation],.hbtn,.tabs .nous{display:none}.tabs .cc{display:inline}
+ .tabs a[data-tab=jeu],.hbtn,.tabs .nous{display:none}.tabs .cc{display:inline}
  .tabs .tcta{display:inline-flex;background:var(--acc);color:#fff;box-shadow:0 6px 16px -8px #ff5b1fcc}
  .top{padding:max(8px,env(safe-area-inset-top)) 14px 8px;gap:8px}.top .mark{font-size:22px}
  .tabs{padding:3px}.tabs a{min-height:36px}
@@ -491,9 +491,6 @@ footer{background:#0d0d0d;color:#eeede8;padding:clamp(30px,5vw,70px) max(4vw,16p
 .stats .stat:nth-child(2){transition-delay:.12s}.stats .stat:nth-child(3){transition-delay:.24s}.stats .stat:nth-child(4){transition-delay:.36s}
 @media(prefers-reduced-motion:reduce){.stats .stat b.done{animation:none;transition:none}}
 @media(min-width:861px) and (max-width:1100px){.top .mark{font-size:20px}.tabs a{padding:8px 12px}.top{gap:10px}}
-
-/* une page à la fois */
-section[data-page]:not(.pg-on){display:none!important}
 </style>
 </head>
 <body>
@@ -528,24 +525,24 @@ section[data-page]:not(.pg-on){display:none!important}
 </div>
 
 <header class="top">
-  <a class="mark" href="#/">DIAM CITY FOOT</a>
-  <nav class="tabs" aria-label="Principal"><a href="#/reservation" data-tab="reservation">Réservation</a><a href="#/terrains" data-tab="terrains">Terrains</a><a href="#/a-propos" data-tab="apropos">À propos</a><a href="#/contact" data-tab="contact"><span class="nous">Nous c</span><span class="cc">C</span>ontact<span class="nous">er</span></a><a href="#/reservation" class="tcta">Réserver</a></nav>
-  <a class="btn acc hbtn" href="#/reservation">Réserver</a>
+  <a class="mark" href="#top">DIAM CITY FOOT</a>
+  <nav class="tabs" aria-label="Principal"><a href="#jeu" data-tab="jeu">Réservation</a><a href="#terrains" data-tab="terrains">Terrains</a><a href="#apropos" data-tab="apropos">À propos</a><a href="#contact" data-tab="contact"><span class="nous">Nous c</span><span class="cc">C</span>ontact<span class="nous">er</span></a><a href="#jeu" class="tcta">Réserver</a></nav>
+  <a class="btn acc hbtn" href="#jeu">Réserver</a>
 </header>
 
-<section class="slider hero" id="top" data-page="accueil" aria-roledescription="carrousel" aria-label="À la une">
+<section class="slider hero" id="top" aria-roledescription="carrousel" aria-label="À la une">
   <div class="slides" id="slides"></div>
   <div class="shade"></div>
   <div class="slcontent wrap">
     <h1><span class="l"><span>Un créneau.</span></span><span class="l"><span>Un tir.</span></span><span class="l"><span>Un terrain.</span></span></h1>
     <p>Dougar Lossa, Diamniadio Sud, le stade municipal et le terrain multifonction, réservés en trois clics.</p>
-    <div class="cta"><a class="btn acc" href="#/reservation">Réserver</a><a class="btn light" href="#/terrains">Voir les terrains</a></div>
+    <div class="cta"><a class="btn acc" href="#jeu">Réserver</a><a class="btn light" href="#terrains">Voir les terrains</a></div>
   </div>
   <div class="slnav" id="slnav" aria-label="Choisir une image"></div>
-  <a class="down" href="#mots" aria-label="Descendre"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+  <a class="down" href="#jeu" aria-label="Descendre vers la réservation"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
 </section>
 
-<section class="band" id="jeu" data-page="reservation"><div class="wrap">
+<section class="band" id="jeu"><div class="wrap">
   <div class="kicker rv"><span>Réservation</span><span>En trois clics</span></div>
   <div class="ghead rv"><h2>Réserve ton <span>terrain.</span></h2><p>Choisis le terrain, le jour et la durée, puis une heure libre. Paiement Wave ou Orange Money, reçu par SMS.</p></div>
   <div class="filters rv" role="group" aria-label="Choisir le créneau">
@@ -559,10 +556,10 @@ section[data-page]:not(.pg-on){display:none!important}
     <div class="compo rv" id="slots" role="group" aria-label="Heures disponibles, présentées comme une équipe en 4-3-2-1"></div>
 </div></section>
 
-<section class="band sheet" id="sheet" data-page="reservation" hidden><div class="wrap" id="sheetIn"></div></section>
+<section class="band sheet" id="sheet" hidden><div class="wrap" id="sheetIn"></div></section>
 
 <!-- Mini-jeu masqué pour le moment : retirer « hidden » pour le réafficher -->
-<section class="band" id="minijeu" data-page="reservation" hidden><div class="wrap">
+<section class="band" id="minijeu" hidden><div class="wrap">
   <div class="kicker rv"><span>Mini-jeu</span><span>Juste pour le fun</span></div>
   <div class="ghead rv"><h2>Vise. Tire. <span>Marque.</span></h2><p>Bats les gardiens et fais le meilleur score. Le viseur passe au <b style="color:var(--ok)">vert</b> quand le gardien n'est pas devant. Plus le gardien est rapide, plus le but rapporte.</p></div>
   <div class="stage rv" id="stage" tabindex="0" aria-label="Mini-jeu : appuie sur Espace ou touche l'écran pour tirer">
@@ -578,22 +575,20 @@ section[data-page]:not(.pg-on){display:none!important}
   </div>
 </div></section>
 
-<section class="band" id="terrains" data-page="terrains"><div class="wrap">
+<section class="band" id="terrains"><div class="wrap">
   <div class="kicker rv"><span>Nos terrains</span><span>Quatre terrains, une seule réservation</span></div>
-  <div class="ghead rv"><h2>Nos <span>terrains.</span></h2><p>Du foot à 5 au grand terrain à 11, entre Dougar et Diamniadio. Choisis le tien et réserve ton heure.</p></div>
   <div class="looks" id="looks"></div>
 </div></section>
 
-<section class="words" id="mots" data-page="accueil" aria-label="Joue, marque, réserve">
+<section class="words" aria-label="Joue, marque, réserve">
   <div class="row" data-dir="-1">Joue · Joue · Joue · Joue · Joue ·</div>
   <div class="row" data-dir="1">Marque · Marque · Marque · Marque ·</div>
   <div class="row" data-dir="-1">Réserve · Réserve · Réserve · Réserve ·</div>
   <p>Le sens du jeu, du coup d'envoi au coup de sifflet.</p>
 </section>
 
-<section class="band" id="apropos" data-page="apropos"><div class="wrap">
+<section class="band" id="apropos"><div class="wrap">
   <div class="kicker rv"><span>À propos</span><span>Le complexe en chiffres</span></div>
-  <div class="ghead rv"><h2>Le <span>complexe.</span></h2><p>Quatre terrains éclairés, ouverts tous les jours, réservables en trois clics et payables depuis ton téléphone.</p></div>
   <div class="stats">
     <div class="stat rv"><b data-n="4">0</b><span>terrains : deux à 7, un stade, un multifonction</span></div>
     <div class="stat rv"><b data-n="15">0</b><span>heures de début possibles, de 8h à 22h</span></div>
@@ -602,22 +597,21 @@ section[data-page]:not(.pg-on){display:none!important}
   </div>
 </div></section>
 
-<section class="band" id="events" data-page="apropos" style="padding-top:0"><div class="wrap">
+<section class="band" id="events" data-tab="apropos" style="padding-top:0"><div class="wrap">
   <div class="kicker rv"><span>Événements</span><span>Au-delà du match du soir</span></div>
   <div class="evs" id="evs"></div>
 </div></section>
 
-<section class="band" id="contact" data-page="contact"><div class="wrap">
+<section class="band" id="contact"><div class="wrap">
   <div class="kicker rv"><span>Nous contacter</span><span>Réponse en moins d'une heure</span></div>
-  <div class="ghead rv"><h2>Parlons <span>foot.</span></h2><p>Une question, un anniversaire, un tournoi d'entreprise ? Écris-nous, on te répond vite.</p></div>
   <div class="contact">
     <div class="cinfo rv">
       <h2>Une question ? Un tournoi ?</h2>
       <dl>
-        <div><dt>WhatsApp</dt><dd><a href="#/contact">+221 77 000 00 00</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="#contact">+221 77 000 00 00</a></dd></div>
         <div><dt>Adresse</dt><dd>Dougar · Diamniadio, Dakar</dd></div>
         <div><dt>Horaires</dt><dd>Tous les jours, 8h – 00h</dd></div>
-        <div><dt>Réseaux</dt><dd><a href="#/contact">Instagram</a> · <a href="#/contact">TikTok</a></dd></div>
+        <div><dt>Réseaux</dt><dd><a href="#contact">Instagram</a> · <a href="#contact">TikTok</a></dd></div>
       </dl>
     </div>
     <form id="cf" class="rv" novalidate>
@@ -636,7 +630,7 @@ section[data-page]:not(.pg-on){display:none!important}
     <div><b>Nous trouver</b>Dougar · Diamniadio</div>
     <div><b>Horaires</b>Tous les jours, 8h – 00h</div>
     <div><b>WhatsApp</b>+221 77 000 00 00</div>
-    <div><b>Réseaux</b><a href="#/">Instagram</a> · <a href="#/">TikTok</a></div>
+    <div><b>Réseaux</b><a href="#top">Instagram</a> · <a href="#top">TikTok</a></div>
   </div>
   <div class="big">Diam City Foot</div>
   <div class="fbot"><span>© 2026 Ibrahima Ndior. Tous droits réservés. Reproduction interdite sans autorisation.</span><span>Maquette : terrains, adresse, contacts et disponibilités fictifs.</span></div>
@@ -698,25 +692,10 @@ const auto=()=>{clearInterval(slT);slT=setInterval(()=>{if(!document.hidden)show
 slnav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show([...slnav.children].indexOf(b));auto()});
 auto();
 // onglets : surligne la section visible
-// pages : une section (ou un groupe) par adresse #/…
-const ROUTES={'':'accueil',reservation:'reservation',terrains:'terrains','a-propos':'apropos',contact:'contact'};
-const LEGACY={'#top':'accueil','#jeu':'reservation','#sheet':'reservation','#terrains':'terrains','#apropos':'apropos','#events':'apropos','#contact':'contact'};
-const PATHS={accueil:'#/',reservation:'#/reservation',terrains:'#/terrains',apropos:'#/a-propos',contact:'#/contact'};
-const TITLES={accueil:'Diam City Foot – Dakar',reservation:'Réservation – Diam City Foot',terrains:'Nos terrains – Diam City Foot',apropos:'À propos – Diam City Foot',contact:'Contact – Diam City Foot'};
-const tabs=[...document.querySelectorAll('.tabs a[data-tab]')];
-let page=null;
-function route(){
- const h=location.hash;if(h.startsWith('#recu='))return;
- let p=h.startsWith('#/')?ROUTES[h.slice(2)]:(h===''||h==='#')?'accueil':LEGACY[h];
- if(!p){if(page)return;p='accueil'}            // ancre interne (#mots…) : on reste sur la page
- if(LEGACY[h])history.replaceState(null,'',PATHS[p]);
- document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('pg-on',x.dataset.page===p));
- document.documentElement.dataset.route=p;tabs.forEach(a=>a.setAttribute('aria-current',a.dataset.tab===p));
- document.title=TITLES[p];
- if(page!==null&&page!==p)scrollTo({top:0,behavior:'instant'});
- page=p;
-}
-addEventListener('hashchange',route);route();
+const tabs=[...document.querySelectorAll('.tabs a')];
+const setTab=id=>tabs.forEach(a=>a.setAttribute('aria-current',a.dataset.tab===id));
+if('IntersectionObserver' in window){const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const s=e.target;setTab(s.dataset.tab||(s.id==='sheet'?'jeu':s.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+ ['top','jeu','sheet','minijeu','terrains','apropos','events','contact'].forEach(id=>tio.observe(document.getElementById(id)))}
 // formulaire de contact (simulation)
 document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,nm=f.cnm.value.trim(),tel=f.ctel.value.replace(/\s/g,''),msg=f.cmsg.value.trim();
  if(!nm||!/^\+?\d{9,12}$/.test(tel)||!msg){document.getElementById('cerr').textContent='Indique ton nom, un numéro valide (9 chiffres) et ton message.';return}
@@ -730,11 +709,11 @@ const L=[
 document.getElementById('looks').innerHTML=L.map((t,i)=>`<article class="look rv">
  <div class="pair main" data-price="${t.f}"><img src="images/${t.img}.jpg" alt="Terrain ${t.n}" loading="lazy"></div><div class="pair det">${t.d}</div>
  <div class="cap"><div><h3>${t.n}</h3><p>${t.f} · ${t.s} · ${t.dl}</p></div>
- <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><b style="font-size:20px;white-space:nowrap">${t.p.toLocaleString('fr-FR')} FCFA / h</b><a class="btn" href="#/reservation" data-go="${i}" style="text-decoration:none">Réserver ce terrain</a></div></div></article>`).join('');
+ <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><b style="font-size:20px;white-space:nowrap">${t.p.toLocaleString('fr-FR')} FCFA / h</b><a class="btn" href="#jeu" data-go="${i}" style="text-decoration:none">Réserver ce terrain</a></div></div></article>`).join('');
 // événements
 const E=[['cake','Anniversaires','Le terrain, le gâteau et le ballon. Formule 2h, de 10 à 22 joueurs.','Formule 2h'],['trophy','Tournois d\'entreprise','Poules, arbitre et tableau des scores pour vos équipes, en semaine.','Sur devis'],['board','La ligue du jeudi','Inscris ton équipe pour une saison de 10 journées en nocturne.','Inscriptions ouvertes']];
 document.getElementById('evs').innerHTML=E.map(([k,h,p,b])=>`<article class="ev rv"><div class="im">${A[k]()}<span class="evb">${b}</span></div><div class="t"><h3>${h}</h3><p>${p}</p>
- <a class="go" href="#/contact" data-msg="Bonjour, je veux organiser : ${h.replace(/"/g,'')}.">Organiser <span aria-hidden="true">→</span></a></div></article>`).join('');
+ <a class="go" href="#contact" data-msg="Bonjour, je veux organiser : ${h.replace(/"/g,'')}.">Organiser <span aria-hidden="true">→</span></a></div></article>`).join('');
 // prérempli le message de contact
 document.getElementById('evs').addEventListener('click',e=>{const a=e.target.closest('[data-msg]');if(!a)return;const m=document.getElementById('cmsg');if(m&&!m.value)m.value=a.dataset.msg;setTimeout(()=>m&&m.focus({preventScroll:true}),700)});
 // minute du match qui défile
@@ -1116,7 +1095,7 @@ refresh();score();goals.forEach(drawSign);resize();loop();
 document.fonts&&document.fonts.ready.then(()=>goals.forEach(drawSign));
 
 document.getElementById('looks').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();const i=+b.dataset.go;
- st.sel=i;$('#fTer').value=i;refresh();location.hash='#/reservation'});
+ st.sel=i;$('#fTer').value=i;refresh();$('#jeu').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 }
 </script>
 <script>
