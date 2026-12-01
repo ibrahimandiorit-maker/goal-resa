@@ -318,6 +318,45 @@ textarea{resize:vertical;min-height:130px}
 input,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-height:46px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .done{text-align:center;padding:40px 16px}.done .code{font:900 64px/1 Archivo;font-stretch:62%;color:var(--acc);margin:12px 0}
+/* paiement simulé */
+.paymo{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:#000b;backdrop-filter:blur(6px);padding:16px}
+.pbox{width:min(420px,100%);background:#fff;color:#0d0d0d;border-radius:20px;padding:22px;display:grid;gap:12px;border-top:8px solid var(--pc);animation:popIn .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.pbox .phd{display:flex;justify-content:space-between;align-items:center}
+.pbox .phd b{font-size:20px;display:flex;align-items:center;gap:8px}.pbox .phd b::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--pc)}
+.pbox .phd span{font-size:12px;font-weight:700;background:#f1f0ea;border-radius:999px;padding:3px 10px}
+.pamt{font:900 56px/1 Archivo;font-stretch:62%}
+.pst{margin:0;color:#444;min-height:3em}
+.pbar{height:6px;border-radius:3px;background:#eee;overflow:hidden}.pbar i{display:block;height:100%;width:30%;background:var(--pc);border-radius:3px;animation:pload 1s ease-in-out infinite alternate}
+.paymo.ok .pbar i{width:100%;animation:none;background:var(--ok)}
+@keyframes pload{from{transform:translateX(-100%)}to{transform:translateX(330%)}}
+.psteps{margin:0;padding-left:22px;display:grid;gap:4px;color:#a3a29c;font-weight:600}.psteps li.on{color:#0d0d0d}.psteps li.on::marker{color:var(--ok)}
+.pbox .btn.ghost{color:#0d0d0d;border-color:#0d0d0d33;justify-self:start}
+/* reçu */
+.rwrap{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:24px;align-items:start}
+.receipt{background:#fff;color:#0d0d0d;border-radius:18px;padding:22px;box-shadow:0 30px 60px -30px #000c;font-size:15px;animation:popIn .5s cubic-bezier(.2,1.4,.4,1)}
+.receipt header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #0002;padding-bottom:12px}
+.receipt .rm{font:900 20px Archivo;font-stretch:125%}
+.receipt .rok{background:var(--ok);color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+.receipt .rtt{margin:14px 0 10px}.receipt .rtt small{display:block;color:#6b6b66;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.receipt .rtt b{font:900 56px/1 Archivo;font-stretch:62%;color:var(--acc)}
+.receipt .rows div{border-bottom:1px dashed #0002}
+.receipt .rows span:first-child{color:#6b6b66}
+.receipt .rtot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px solid #0d0d0d;font-weight:700}
+.receipt .rtot b{font:900 38px/1 Archivo;font-stretch:62%}
+.receipt .rqr{display:flex;gap:14px;align-items:center;margin-top:16px;background:#f4f3ee;border-radius:12px;padding:12px}
+.receipt .rqr svg{width:112px;height:112px;flex:none;background:#fff;padding:6px;border-radius:8px}
+.receipt .rqr p{margin:0;font-size:13px;color:#444}
+.receipt .rfoot{margin-top:14px;font-size:11px;color:#7a7a75}
+.rside{display:grid;gap:14px;align-content:start}.rside h3{font-size:clamp(40px,6vw,64px)}
+.sent{list-style:none;margin:0;padding:0;display:grid;gap:8px}.sent li{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600}
+.sent li::before{content:"✓";color:var(--ok);font-weight:900;margin-right:8px}.sent small{display:block;color:var(--mute);font-weight:500;margin-left:20px}
+.ract{display:flex;flex-wrap:wrap;gap:8px}.ract .btn{text-decoration:none;display:inline-flex;align-items:center}
+.rview{position:fixed;inset:0;z-index:60;background:var(--paper);overflow:auto;padding:max(24px,env(safe-area-inset-top)) 16px 40px}
+.rview .rwrap{max-width:960px;margin:0 auto}
+@media(max-width:760px){.rwrap{grid-template-columns:1fr}.receipt .rtt b{font-size:46px}}
+@media print{body *{visibility:hidden!important}.receipt,.receipt *{visibility:visible!important}
+ .receipt{position:absolute;left:0;top:0;width:100%;box-shadow:none;animation:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:14mm}}
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px;align-items:start}
 .cinfo{background:#0d0d0d;color:#eeede8;border-radius:8px;padding:26px}
@@ -449,7 +488,7 @@ footer{background:#0d0d0d;color:#eeede8;padding:clamp(30px,5vw,70px) max(4vw,16p
 
 <section class="band" id="jeu"><div class="wrap">
   <div class="kicker rv"><span>Réservation</span><span>En trois clics</span></div>
-  <div class="ghead rv"><h2>Réserve ton <span>terrain.</span></h2><p>Choisis le terrain, le jour et la durée, puis une heure libre. Paiement Wave, Orange Money ou sur place.</p></div>
+  <div class="ghead rv"><h2>Réserve ton <span>terrain.</span></h2><p>Choisis le terrain, le jour et la durée, puis une heure libre. Paiement Wave ou Orange Money, reçu par SMS.</p></div>
   <div class="filters rv" role="group" aria-label="Choisir le créneau">
     <svg class="ficon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
     <label class="fsel"><span>Terrain</span><select id="fTer" aria-label="Terrain"></select></label>
@@ -497,13 +536,13 @@ footer{background:#0d0d0d;color:#eeede8;padding:clamp(30px,5vw,70px) max(4vw,16p
     <div class="stat rv"><b data-n="4">0</b><span>terrains : deux à 7, un stade, un multifonction</span></div>
     <div class="stat rv"><b data-n="15">0</b><span>heures de début possibles, de 8h à 22h</span></div>
     <div class="stat rv"><b data-n="7">0</b><span>jours sur 7, fériés compris</span></div>
-    <div class="stat rv"><b data-n="3">0</b><span>moyens de paiement : Wave, Orange Money, sur place</span></div>
+    <div class="stat rv"><b data-n="2">0</b><span>paiements mobiles : Wave et Orange Money</span></div>
   </div>
   <div class="kicker rv" style="margin-top:clamp(40px,7vw,100px)"><span>Comment ça marche</span><span>Trois gestes</span></div>
   <div class="how">
     <div class="step rv"><em>A</em><h3>Choisis ton terrain</h3><p>Terrain, jour et durée en trois touches. Les disponibilités se mettent à jour en direct.</p></div>
     <div class="step rv"><em>B</em><h3>Prends une heure libre</h3><p>Les heures déjà prises sont barrées. Un clic sur une heure libre et le créneau est bloqué pour toi.</p></div>
-    <div class="step rv"><em>C</em><h3>Paie et joue</h3><p>Wave, Orange Money ou sur place. Le prix par joueur est calculé pour partager entre potes.</p></div>
+    <div class="step rv"><em>C</em><h3>Paie et joue</h3><p>Wave ou Orange Money depuis ton téléphone. Tu reçois ton reçu par SMS, et le prix par joueur pour partager entre potes.</p></div>
   </div>
 </div></section>
 
@@ -654,6 +693,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -897,6 +937,55 @@ function loop(){
 function reset(){fl.phase='idle';ball.position.copy(start)}
 
 /* ---------- réservation ---------- */
+const PAYS={'Wave':'#1dc4ff','Orange Money':'#ff7900'};
+if(!PAYS[st.pay])st.pay='Wave';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const maskTel=t=>{const d=t.replace(/\D/g,'').slice(-9);return d.slice(0,2)+' ••• •• '+d.slice(-2)};
+const maskMail=m=>m.replace(/^(.)[^@]*/,'$1•••');
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+const dec=x=>JSON.parse(decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/')))));
+const rLink=d=>location.origin+location.pathname+'#recu='+enc(d);
+function receipt(d){
+ const link=rLink(d);let qr='';
+ try{const q=qrcode(0,'L');q.addData(link);q.make();qr=q.createSvgTag({cellSize:2,margin:0,scalable:true})}catch(e){}
+ const row=(k,v)=>`<div><span>${k}</span><span>${esc(v)}</span></div>`;
+ return `<article class="receipt" id="receipt" aria-label="Reçu de réservation ${esc(d.c)}">
+  <header><span class="rm">GOAL RÉSA</span><span class="rok">✓ Payé</span></header>
+  <div class="rtt"><small>Reçu de réservation</small><b>${esc(d.c)}</b></div>
+  <div class="rows">${row('Terrain',d.t)}${row('Format',d.f)}${row('Date',d.j)}${row('Heure',d.h)}${row('Durée',d.du)}
+   ${row('Capitaine',d.n)}${row('Téléphone',d.p)}${row('Paiement',d.m+' · réf. '+d.r)}${row('Par joueur',d.pp)}</div>
+  <div class="rtot"><span>Total payé</span><b>${esc(d.a)}</b></div>
+  <div class="rqr">${qr}<p>Présente ce QR code ou le code <b>${esc(d.c)}</b> à l'accueil du terrain, 10 minutes avant le coup d'envoi.</p></div>
+  <div class="rfoot">Émis le ${esc(d.e)} · Goal Résa, Dakar<br>Maquette : paiement simulé, aucun débit réel.</div>
+ </article>`}
+function actions(d){const link=rLink(d);
+ return `<div class="ract"><button class="btn acc" type="button" data-r="pdf">Télécharger le reçu (PDF)</button>
+  <button class="btn" type="button" data-r="share" data-link="${esc(link)}">Partager le lien</button>
+  <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent('Réservation Goal Résa '+d.c+' – '+d.t+', '+d.j+', '+d.h+' : '+link)}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b)return;
+ if(b.dataset.r==='pdf'){window.print();return}
+ const url=b.dataset.link;
+ if(navigator.share){try{await navigator.share({title:'Reçu Goal Résa',url});return}catch(err){if(err.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);b.textContent='Lien copié !'}catch(err){prompt('Copie ce lien :',url)}});
+// ouverture d'un lien de reçu (#recu=…)
+if(location.hash.startsWith('#recu=')){try{const d=dec(location.hash.slice(6));const v=document.createElement('div');v.className='rview';
+ v.innerHTML=`<div class="rwrap">${receipt(d)}<div class="rside"><h3>Ton reçu</h3><p style="margin:0;color:var(--mute)">Réservation ${esc(d.c)} · ${esc(d.t)} · ${esc(d.j)}, ${esc(d.h)}.</p>${actions(d)}<a class="btn ghost" href="./" style="text-decoration:none;justify-self:start">Aller sur Goal Résa</a></div></div>`;
+ document.body.append(v);document.getElementById('load')?.remove();document.documentElement.classList.add('ready')}catch(e){}}
+
+function pay(d,done,cancel){
+ const ov=document.createElement('div');ov.className='paymo';ov.style.setProperty('--pc',PAYS[d.m]);
+ ov.innerHTML=`<div class="pbox" role="dialog" aria-modal="true" aria-label="Paiement ${esc(d.m)}">
+  <div class="phd"><b>${esc(d.m)}</b><span>Simulation</span></div><div class="pamt">${esc(d.a)}</div>
+  <p class="pst" aria-live="polite">Demande de paiement envoyée au ${esc(d.p)}…</p><div class="pbar"><i></i></div>
+  <ol class="psteps"><li class="on">Demande envoyée</li><li>Validation sur ton téléphone</li><li>Paiement reçu</li></ol>
+  <button class="btn ghost" type="button">Annuler</button></div>`;
+ document.body.append(ov);const li=ov.querySelectorAll('.psteps li'),txt=ov.querySelector('.pst');let off=false;
+ ov.querySelector('button').onclick=()=>{off=true;ov.remove();cancel()};ov.querySelector('button').focus();
+ const k=reduce?.4:1;
+ setTimeout(()=>{if(off)return;li[1].classList.add('on');txt.textContent=`Valide le paiement de ${d.a} dans ton application ${d.m} avec ton code secret…`},1300*k);
+ setTimeout(()=>{if(off)return;li[2].classList.add('on');txt.textContent='Paiement reçu ✓';ov.classList.add('ok')},3000*k);
+ setTimeout(()=>{if(off)return;ov.remove();done()},3800*k);
+}
 function select(i){st.sel=i;sheet();$('#sheet').hidden=false;$('#sheet').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
 function sheet(){
  const t=T[st.sel],tot=t.p*st.dur;
@@ -908,26 +997,38 @@ function sheet(){
   <div><span>Par joueur (${t.pl})</span><span>${fmt(tot/t.pl)}</span></div></div>
   <div class="total"><span>Total</span><b>${fmt(tot)}</b></div></div>
  <form id="f" novalidate><h3>Finalise ta réservation</h3>
-    <div class="two"><label class="f">Nom du capitaine<input id="nm" autocomplete="name" placeholder="Moussa Diop"></label>
-  <label class="f">Téléphone<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="77 123 45 67"></label></div>
-  <div class="lab">Paiement</div><div class="seg" data-g="pay">${['Wave','Orange Money','Sur place'].map(p=>`<button type="button" class="chip" data-v="${p}" aria-pressed="${p===st.pay}">${p}</button>`).join('')}</div>
-  <div class="seg"><button class="btn acc" type="submit">Confirmer · ${fmt(tot)}</button><button class="btn ghost" type="button" id="back">Changer d\'heure</button></div>
+  <div class="two"><label class="f">Nom du capitaine<input id="nm" autocomplete="name" placeholder="Moussa Diop"></label>
+  <label class="f">Téléphone (reçu par SMS)<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="77 123 45 67"></label></div>
+  <label class="f">E-mail <span style="font-weight:500;color:var(--mute)">(facultatif, pour une copie du reçu)</span><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="moussa@exemple.com"></label>
+  <div class="lab">Paiement mobile</div><div class="seg" data-g="pay">${Object.keys(PAYS).map(p=>`<button type="button" class="chip" data-v="${p}" aria-pressed="${p===st.pay}">${p}</button>`).join('')}</div>
+  <div class="seg"><button class="btn acc" type="submit">Payer ${fmt(tot)} avec ${st.pay}</button><button class="btn ghost" type="button" id="back">Changer d'heure</button></div>
   <p class="note" id="err" aria-live="polite"></p></form>`;
 }
 $('#sheetIn').addEventListener('click',e=>{
  const b=e.target.closest('.seg[data-g] [data-v]');
- if(b){const g=b.parentElement.dataset.g;const keep={nm:$('#nm').value,tel:$('#tel').value};st[g]=b.dataset.v;sheet();$('#nm').value=keep.nm;$('#tel').value=keep.tel;return}
+ if(b){const keep={nm:$('#nm').value,tel:$('#tel').value,em:$('#em').value};st.pay=b.dataset.v;sheet();$('#nm').value=keep.nm;$('#tel').value=keep.tel;$('#em').value=keep.em;return}
  if(e.target.id==='back'||e.target.id==='again'){$('#sheet').hidden=true;slots(false);$('#jeu').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
 });
 $('#sheetIn').addEventListener('submit',e=>{
- e.preventDefault();const nm=$('#nm').value.trim(),tel=$('#tel').value.replace(/\s/g,'');
- if(!nm||!/^\+?\d{9,12}$/.test(tel)){$('#err').textContent='Indique ton nom et un numéro valide (9 chiffres) pour recevoir la confirmation.';return}
- const t=T[st.sel],code='GR-'+Math.random().toString(36).slice(2,6).toUpperCase();
- for(let h=st.hour;h<st.hour+st.dur;h++)booked.add(st.day+'-'+h+'-'+st.sel);
- $('#sheetIn').innerHTML=`<div class="ticket done" style="grid-column:1/-1"><h2>C'est réservé !</h2><div class="code">${code}</div>
-  <p>Terrain ${t.n} · ${slotTxt()} · ${durTxt(st.dur)} · paiement ${st.pay}.<br>Un SMS de confirmation est envoyé au capitaine (simulation).</p>
-  <button class="btn acc" type="button" id="again">Réserver un autre créneau</button></div>`;
- refresh(true);
+ e.preventDefault();const nm=$('#nm').value.trim(),tel=$('#tel').value.replace(/\s/g,''),em=$('#em').value.trim();
+ if(!nm||!/^\+?\d{9,12}$/.test(tel)){$('#err').textContent='Indique ton nom et un numéro valide (9 chiffres) pour recevoir le reçu par SMS.';return}
+ if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('#err').textContent='L\'adresse e-mail ne semble pas valide (ou laisse le champ vide).';return}
+ $('#err').textContent='';
+ const t=T[st.sel],tot=t.p*st.dur,now=new Date(),sel=st.sel,day=st.day,hour=st.hour,dur=st.dur;
+ const d={c:'GR-'+Math.random().toString(36).slice(2,6).toUpperCase(),t:t.n,f:t.f+' · '+t.s,
+  j:DAYS[day].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),h:hh(hour)+' – '+hh(hour+dur),du:durTxt(dur),
+  n:nm,p:maskTel(tel),m:st.pay,r:(st.pay==='Wave'?'WV-':'OM-')+Date.now().toString(36).toUpperCase().slice(-7),
+  a:fmt(tot),pp:fmt(tot/t.pl)+' × '+t.pl,e:now.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})};
+ const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
+ pay(d,()=>{
+  for(let h=hour;h<hour+dur;h++)booked.add(day+'-'+h+'-'+sel);
+  $('#sheetIn').innerHTML=`<div class="rwrap">${receipt(d)}<div class="rside"><h3>C'est réservé !</h3>
+   <ul class="sent"><li>SMS envoyé au ${esc(d.p)}<small>avec le lien de ton reçu (simulation)</small></li>
+   ${em?`<li>E-mail envoyé à ${esc(maskMail(em))}<small>copie du reçu en PDF (simulation)</small></li>`:''}
+   <li>Créneau bloqué<small>${esc(d.t)} · ${esc(d.j)}, ${esc(d.h)}</small></li></ul>
+   ${actions(d)}<button class="btn ghost" type="button" id="again" style="justify-self:start">Réserver un autre créneau</button></div></div>`;
+  refresh(true);$('#sheet').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+ },()=>{btn.disabled=false});
 });
 
 function refresh(keepSheet){chips();slots(keepSheet&&!$('#sheet').hidden);if(!keepSheet)$('#sheet').hidden=true}
