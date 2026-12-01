@@ -1,0 +1,22 @@
+Copyright © 2026 Ibrahima Ndior. Tous droits réservés.
+
+Le code, le design, les textes, les illustrations et les icônes de « Goal Résa »
+(fichiers index.html, sw.js, manifest.webmanifest et dossier icons/) sont la
+propriété exclusive de l'auteur.
+
+Sauf autorisation écrite préalable de l'auteur, il est interdit de copier,
+modifier, publier, distribuer, vendre ou réutiliser tout ou partie de ce projet,
+y compris pour un autre site ou une autre application.
+
+La consultation du dépôt et du site de démonstration est autorisée. La copie
+(« fork ») sur GitHub est permise uniquement dans la limite des conditions
+d'utilisation de GitHub. Elle ne donne aucun droit de réutilisation.
+
+Éléments tiers, soumis à leur propre licence :
+- Photos du dossier images/ : propriété de leurs auteurs respectifs, sous licence
+  Creative Commons BY-SA. Les crédits sont indiqués en pied de page du site.
+- three.js (licence MIT) et qrcode-generator (licence MIT), chargés depuis cdnjs.
+- Police Archivo (SIL Open Font License), chargée depuis Google Fonts.
+
+Pour toute demande d'autorisation, contacter l'auteur via GitHub :
+https://github.com/ibrahimandiorit-maker

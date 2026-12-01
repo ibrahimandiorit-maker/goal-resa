@@ -38,3 +38,7 @@ Pour la mettre en ligne gratuitement : Settings → Pages → branche `main`, do
 - Après avoir modifié des fichiers mis en cache, changer `VERSION` dans `sw.js`
 
 Les prix, disponibilités, contacts et l'envoi de SMS sont fictifs.
+
+## Droits
+
+© 2026 Ibrahima Ndior. Tous droits réservés. Voir [LICENSE](LICENSE). Les photos restent la propriété de leurs auteurs (CC BY-SA, crédits en pied de page).
