@@ -1,0 +1,22 @@
+{
+  "name": "Goal Résa – Réservation de terrains à Dakar",
+  "short_name": "Goal Résa",
+  "description": "Réserve ton terrain de foot à Dakar en trois clics.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d0d0d",
+  "theme_color": "#0d0d0d",
+  "categories": ["sports", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Réserver un terrain", "short_name": "Réserver", "url": "./#jeu", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Nous contacter", "short_name": "Contact", "url": "./#contact", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
