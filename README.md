@@ -1,4 +1,4 @@
-# Goal Résa — maquette
+# Diam City Foot — maquette
 
 Maquette d'un site de réservation de terrains de foot à Dakar (Dougar Lossa, Diamniadio Sud, Stade municipal, Multifonction), installable comme application (PWA), avec un mini-jeu de tirs au but en 3D (three.js r128) juste pour le fun.
 
