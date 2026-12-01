@@ -1,7 +1,7 @@
 // Service worker Goal Résa
 // - pages et fichiers du site : réseau d'abord (les modifications s'affichent tout de suite), cache si hors ligne
 // - three.js et Google Fonts : cache d'abord, mis à jour en arrière-plan
-const VERSION = 'gr-v11';
+const VERSION = 'gr-v12';
 const SHELL = [
   './',
   'index.html',

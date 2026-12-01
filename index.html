@@ -257,7 +257,7 @@ background:linear-gradient(#141428 0%,#4a2d5c 38%,#f07a45 62%,#ffc27a 72%,#1f7a4
 .words p{padding:24px max(4vw,16px) 0;margin:0;font-weight:600;font-size:18px}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.stat{border-top:2px solid var(--ink);padding-top:12px}
+.stat{padding-top:0}
 .stat b{display:block;font:900 clamp(56px,9vw,120px)/.9 Archivo;font-stretch:62%}
 .stat span{color:var(--mute);font-weight:500}
 /* how + events */
@@ -484,6 +484,15 @@ footer{background:#0d0d0d;color:#eeede8;padding:clamp(30px,5vw,70px) max(4vw,16p
  .filters .fsum{display:none}
  .flg{flex-basis:100%;font-size:13px}.flg .lg:first-child{margin-left:2px}}
 @media(max-width:360px){.flg{display:none}}
+
+/* À propos : chiffres animés */
+.stats .stat b{display:inline-block;padding-bottom:8px;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 6px no-repeat;transform-origin:left bottom;font-variant-numeric:tabular-nums}
+.stats .stat b.done{background-size:100% 6px;transition:background-size .7s cubic-bezier(.2,.8,.2,1);animation:numPop .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes numPop{0%{transform:scale(1)}35%{transform:scale(1.16);color:var(--acc)}100%{transform:scale(1)}}
+.stats .stat span{display:block;margin-top:10px}
+.stats .stat.rv{transform:translateY(40px)}.stats .stat.rv.in{transform:none}
+.stats .stat:nth-child(2){transition-delay:.12s}.stats .stat:nth-child(3){transition-delay:.24s}.stats .stat:nth-child(4){transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){.stats .stat b.done{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -719,7 +728,10 @@ const ready=()=>{document.documentElement.classList.add('ready');load.classList.
 if(reduce){load.remove();document.documentElement.classList.add('ready')}
 else{const t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/2300),e=1-(1-k)**3;cnt.textContent=String(Math.round(e*100)).padStart(3,'0');k<1?requestAnimationFrame(tick):setTimeout(ready,250)};requestAnimationFrame(tick);setTimeout(()=>{if(document.getElementById('load'))ready()},4200)}
 // apparitions + compteurs
-const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'';if(reduce){el.textContent=n+s;return}const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1200);el.textContent=Math.round(n*(1-(1-k)**3))+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'';if(reduce){el.textContent=n+s;el.classList.add('done');return}
+ const stats=[...document.querySelectorAll('.stat [data-n]')],wait=Math.max(0,stats.indexOf(el))*220;
+ setTimeout(()=>{let t0=null;const f=now=>{if(t0===null)t0=now;const k=Math.max(0,Math.min(1,(now-t0)/1400));el.textContent=Math.round(n*(1-(1-k)**4))+s;
+  if(k<1)requestAnimationFrame(f);else{el.classList.remove('done');void el.offsetWidth;el.classList.add('done')}};requestAnimationFrame(f)},wait)};
 if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.15});
  document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
 else document.querySelectorAll('.rv').forEach(el=>{el.classList.add('in');el.querySelectorAll('[data-n]').forEach(count)});
