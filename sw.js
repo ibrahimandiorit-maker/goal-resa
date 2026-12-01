@@ -1,7 +1,7 @@
 // Service worker Diam City Foot
 // - pages et fichiers du site : réseau d'abord (les modifications s'affichent tout de suite), cache si hors ligne
 // - three.js et Google Fonts : cache d'abord, mis à jour en arrière-plan
-const VERSION = 'dcf-v2';
+const VERSION = 'dcf-v3';
 const SHELL = [
   './',
   'index.html',
@@ -48,8 +48,9 @@ self.addEventListener('fetch', e => {
 
   if (url.origin !== location.origin) return;
 
+  // cache: 'no-cache' : on revalide toujours auprès du serveur, pour voir les mises à jour tout de suite
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return r; })
       .catch(async () => (await caches.match(req, { ignoreSearch: true })) ||
         (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))

@@ -1121,7 +1121,11 @@ document.getElementById('looks').addEventListener('click',e=>{const b=e.target.c
 </script>
 <script>
 // PWA : service worker + bannière d'installation
-if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+ // nouvelle version installée : on recharge une fois pour l'afficher
+ let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&navigator.serviceWorker.controller){reloaded=true;location.reload()}});
+}
 {
  const box=document.getElementById('inst'),go=document.getElementById('instGo'),txt=document.getElementById('instTxt');let ev=null;
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
